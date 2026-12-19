@@ -1,0 +1,9 @@
+<!-- Video 4: check the prompt before it reaches any model. Severity 0 safe ... 6 high. Prompt Shields looks for jailbreaks. -->
+<llm-content-safety backend-id="content-safety" shield-prompt="true">
+    <categories output-type="FourSeverityLevels">
+        <category name="Hate" threshold="2" />
+        <category name="SelfHarm" threshold="2" />
+        <category name="Sexual" threshold="2" />
+        <category name="Violence" threshold="2" />
+    </categories>
+</llm-content-safety>

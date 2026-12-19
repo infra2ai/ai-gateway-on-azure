@@ -1,0 +1,32 @@
+<!--
+  The policy of the "AI models" API. This file is a template: the deployment
+  (infra/modules/apim-gateway.bicep) fills in the square-bracket markers below for the stage you deploy.
+
+  Stage 1  the one line the Microsoft Foundry wizard writes (set-backend-service), plus one line of your own that
+           stops the caller's gateway key from being passed on to the model. The keyless sign-in is not in the policy:
+           it is the managed identity set on the backend. The gateway's identity needs a role on the model.
+  Stage 2  token metrics (the token limits sit on the products, see product-token-limit.xml)
+  Stage 3  semantic cache (answers carry an x-cache header: HIT or MISS), and a backend pool with retry and timeout instead of one backend
+  Stage 4  content safety
+-->
+<policies>
+    <inbound>
+        <base />
+        [content-safety]
+        [token-metric]
+        [cache-lookup]
+        [inbound-backend]
+        <!-- The wizard does not do this: without it the caller's gateway key travels on to the model. -->
+        <set-header name="api-key" exists-action="delete" />
+    </inbound>
+    <backend>
+        [backend]
+    </backend>
+    <outbound>
+        <base />
+        [cache-store]
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>

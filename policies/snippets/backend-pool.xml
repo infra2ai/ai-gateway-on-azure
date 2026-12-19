@@ -1,0 +1,7 @@
+<!-- Video 3: a pool of two backends. A 429 or a server error is retried on the next member;
+     a member whose circuit breaker is open is skipped until the breaker closes.
+     timeout: seconds to wait for the model's response. A model that hangs is worse than one that fails, so give up and retry. -->
+<retry condition="@(context.Response.StatusCode == 429 || context.Response.StatusCode >= 500)" count="2" interval="0" first-fast-retry="true">
+    <set-backend-service backend-id="pool-chat" />
+    <forward-request buffer-request-body="true" timeout="20" />
+</retry>

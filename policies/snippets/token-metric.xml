@@ -1,0 +1,7 @@
+<!-- Video 2: count tokens per team and send them to Application Insights as custom metrics. -->
+<llm-emit-token-metric namespace="llm-metrics">
+    <dimension name="Subscription ID" />
+    <dimension name="Product ID" />
+    <dimension name="API ID" />
+    <dimension name="Backend ID" />
+</llm-emit-token-metric>

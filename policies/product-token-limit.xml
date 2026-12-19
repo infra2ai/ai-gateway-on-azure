@@ -1,0 +1,32 @@
+<!--
+  Team product policy (video 2). One counter per subscription key: counter-key = the team's key.
+  tokens-per-minute -> HTTP 429 with Retry-After.   token-quota -> HTTP 403 until the period ends.
+  Team Red has a small allowance so the limit is easy to hit; Team Blue has plenty.
+  A product can hold other APIs too (the MCP server in video 4), so the limit applies to the model API only.
+-->
+<policies>
+    <inbound>
+        <base />
+        <choose>
+            <when condition='@(context.Api.Id == "ai-models")'>
+                <llm-token-limit
+                    counter-key="@(context.Subscription.Id)"
+                    tokens-per-minute="[tokens-per-minute]"
+                    token-quota="[token-quota]"
+                    token-quota-period="Hourly"
+                    estimate-prompt-tokens="false"
+                    remaining-tokens-header-name="x-remaining-tokens"
+                    remaining-quota-tokens-header-name="x-remaining-quota-tokens" />
+            </when>
+        </choose>
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>

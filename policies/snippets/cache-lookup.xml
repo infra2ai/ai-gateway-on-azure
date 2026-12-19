@@ -1,0 +1,14 @@
+<!-- Video 3: look for a cached answer to a similar prompt. A lower score-threshold is stricter.
+     The cache matches the meaning of the prompt and nothing else, so everything that changes the answer must be in vary-by:
+     one cache per team AND per operation. Without the operation, a Responses call and a chat completion with the same
+     sentence shared one entry and a chat client was handed a Responses-shaped body. -->
+<llm-semantic-cache-lookup
+    score-threshold="0.15"
+    embeddings-backend-id="backend-embeddings"
+    embeddings-backend-auth="system-assigned"
+    ignore-system-messages="true"
+    max-message-count="10">
+    <vary-by>@(context.Subscription.Id + ":" + context.Operation.Id)</vary-by>
+</llm-semantic-cache-lookup>
+<!-- On a hit the gateway skips the rest of the inbound section, so this runs only on a miss. cache-store marks the answer. -->
+<set-variable name="cache-miss" value="true" />

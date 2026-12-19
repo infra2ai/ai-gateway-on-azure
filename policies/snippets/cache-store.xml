@@ -1,0 +1,6 @@
+<!-- Video 3: keep the answer for two minutes. -->
+<llm-semantic-cache-store duration="120" />
+<!-- Tell the caller whether the model answered (MISS) or the cache did (HIT). -->
+<set-header name="x-cache" exists-action="override">
+    <value>@(context.Variables.ContainsKey("cache-miss") ? "MISS" : "HIT")</value>
+</set-header>

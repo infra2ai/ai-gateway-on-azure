@@ -1,0 +1,3 @@
+<!-- Stages 1 and 2: the line the Microsoft Foundry wizard writes. The backend it names holds the model's address and the
+     gateway's managed identity, so there is no key and no token code in the policy. -->
+<set-backend-service id="apim-generated-policy" backend-id="ai-models-ai-endpoint" />
